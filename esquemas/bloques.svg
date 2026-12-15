@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="940" viewBox="0 0 680 470" font-family="DejaVu Sans">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="680" height="470" fill="#ffffff"/>
+<g font-size="13" text-anchor="middle">
+<rect x="40" y="60" width="180" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/><text x="130" y="84" fill="#085041" font-weight="bold">Celda capacitiva</text><text x="130" y="103" fill="#0F6E56" font-size="11">AN0 · CCP1 · MCP6024</text>
+<rect x="40" y="130" width="180" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/><text x="130" y="154" fill="#085041" font-weight="bold">Temperatura LM35</text><text x="130" y="173" fill="#0F6E56" font-size="11">AN1 · RC + G = 9,2 + RC</text>
+<rect x="40" y="200" width="180" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/><text x="130" y="224" fill="#085041" font-weight="bold">Celda de carga</text><text x="130" y="243" fill="#0F6E56" font-size="11">AN2 · INA125P (G = 1542)</text>
+<rect x="40" y="270" width="180" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/><text x="130" y="294" fill="#444441" font-weight="bold">Teclado 4x4</text><text x="130" y="313" fill="#5F5E5A" font-size="11">PORTB · INT_RB</text>
+<rect x="260" y="60" width="160" height="266" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/><text x="340" y="92" fill="#2C2C2A" font-weight="bold" font-size="15">PIC16F887</text>
+<g font-size="11" fill="#5F5E5A"><text x="340" y="134">ADC 10 bits</text><text x="340" y="162">CCP1 / CCP2 (PWM)</text><text x="340" y="190">Timer1 · INT_TIMER1</text><text x="340" y="218">EUSART · INT_RDA</text><text x="340" y="246">EEPROM · set points</text><text x="340" y="274">Oscilador interno 8 MHz</text></g>
+<rect x="460" y="60" width="180" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/><text x="550" y="84" fill="#444441" font-weight="bold">LCD 16x2</text><text x="550" y="103" fill="#5F5E5A" font-size="11">PORTD · 4 bits</text>
+<rect x="460" y="130" width="180" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/><text x="550" y="154" fill="#444441" font-weight="bold">Bluetooth HC-05</text><text x="550" y="173" fill="#5F5E5A" font-size="11">RC6/RC7 · celular</text>
+<rect x="460" y="200" width="180" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/><text x="550" y="224" fill="#712B13" font-weight="bold">Retroiluminación LCD</text><text x="550" y="243" fill="#993C1D" font-size="11">CCP2 · PWM 100 kHz</text>
+<rect x="460" y="270" width="180" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/><text x="550" y="294" fill="#712B13" font-weight="bold">LEDs y buzzer</text><text x="550" y="313" fill="#993C1D" font-size="11">RE0–RE2 · RC0</text>
+<rect x="260" y="366" width="160" height="44" rx="8" fill="#ffffff" stroke="#5F5E5A" stroke-width="0.8"/><text x="340" y="393" fill="#2C2C2A" font-weight="bold">Batería 2S → LM2940</text>
+</g>
+<g stroke="#5F5E5A" stroke-width="1.2">
+<line x1="220" y1="88" x2="258" y2="88" marker-end="url(#a)"/><line x1="220" y1="158" x2="258" y2="158" marker-end="url(#a)"/><line x1="220" y1="228" x2="258" y2="228" marker-end="url(#a)"/><line x1="220" y1="298" x2="258" y2="298" marker-end="url(#a)"/>
+<line x1="420" y1="88" x2="458" y2="88" marker-end="url(#a)"/><line x1="422" y1="158" x2="458" y2="158" marker-start="url(#a)" marker-end="url(#a)"/><line x1="420" y1="228" x2="458" y2="228" marker-end="url(#a)"/><line x1="420" y1="298" x2="458" y2="298" marker-end="url(#a)"/>
+<line x1="340" y1="366" x2="340" y2="330" marker-end="url(#a)"/>
+</g>
+<g font-size="11" fill="#444441">
+<rect x="40" y="436" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/><text x="62" y="447">Sensores analógicos</text>
+<rect x="210" y="436" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/><text x="232" y="447">Actuadores</text>
+<rect x="340" y="436" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/><text x="362" y="447">Control e interfaz</text>
+</g>
+</svg>

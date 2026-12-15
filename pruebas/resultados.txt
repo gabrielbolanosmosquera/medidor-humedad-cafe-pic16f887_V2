@@ -1,0 +1,24 @@
+P01|sensores|Filtro de promedio móvil con ruido|PASA|σ cruda 0.31 °C, σ filtrada 0.08 °C, promedio 24.95 °C
+P02|sensores|Rechazo de picos del LM35|PASA|6 picos de +3,2 °C; desviación máxima filtrada 0.02 °C
+P03|sensores|Aceptación de un cambio real de temperatura|PASA|escalón real 25 → 27 °C aceptado en 240 ms
+P04|sensores|Conversión cuentas → temperatura|PASA|10, 25 y 45 °C; error máximo 0.022 °C (resolución 0,053 °C)
+P05|sensores / humedad|Tara, masa y densidad aparente|PASA|tara con la celda vacía; 105 g → 104.7 g, densidad 403 kg/m³
+P06|sensores|Nivel de batería|PASA|7,6 V → 59 % (esperado 60 %)
+P07|humedad|Modelo de humedad y clasificación|PASA|H(1,818 V) = 11.00 %; 9,0 → SOBRESECO, 11,0 → OPTIMO, 12,5 → HUMEDO
+P08|teclado|Lectura de las 16 teclas|PASA|16 de 16 teclas leídas correctamente
+P09|fsm / pantalla / actuadores|Pantalla MENU y semáforo en vivo|PASA|vacía: "Bat: 59% #Medir " | con grano: "H:11.0% OPTIMO  " | LED verde=1
+P10|fsm / teclado / almacenamiento|Set point por teclado y respuesta del actuador|PASA|Hmax = 11.0 (EEPROM 11.0); H = 11,4 %: LED verde antes=1, rojo después=1
+P11|fsm|Rechazo de set point fuera de rango|PASA|Hmax = 30: mensaje FUERA DE RANGO=1, Hmax sigue en 12.0
+P12|fsm / todos|Medición completa|PASA|LCD "L0001  H:11.0%  "/"OPTIMO   T:25.0 "; TX "REG;LOTE=1;H=11.0;T=25.0;RHO=403;EST=OPTIMO"; EEPROM lote=1 H=110; pitidos=1
+P13|fsm|Error: celda vacía|PASA|celda vacía → "CELDA VACIA     "
+P14|fsm|Error: muestra caliente|PASA|muestra a 40 °C → "MUESTRA CALIENTE"
+P15|fsm / humedad|Error: densidad fuera de rango|PASA|75 g (288 kg/m³) → "LLENADO INCORR. "
+P16|bluetooth|Orden ? (estado)|PASA|"?" → "EST;T=25.0;M=  0.0;BAT=59;HMIN=10.0;HMAX=12.0;TMAX=32.0;LOTE=1"
+P17|bluetooth|Orden SP y validación|PASA|SP,9.5,11.5 → OK (Hmin 9.5, Hmax 11.5); SP,13,11 → ERR=1
+P18|bluetooth / almacenamiento|Orden CAL|PASA|coeficientes cargados: 2.500, 4.600, 0.001, 0.120
+P19|bluetooth|Envío periódico LIVE|PASA|LIVE,1 → 3 líneas en 3 s
+P20|bluetooth / almacenamiento|Registros en EEPROM y orden LOG|PASA|2 mediciones → LOG devuelve 2 registros
+P21|fsm / pwm / teclado|Reposo (SLEEP) y despertar por INT_RB|PASA|60 s sin teclas → SLEEP=1, brillo en reposo=0, brillo al despertar=64, LCD "Bat: 59% #Medir "
+P22|pwm|Configuración del PWM|PASA|PR2=19, CCP1=40 (50 %), CCP2=64 (80 %)
+P23|sensores|Base de tiempo del Timer1|PASA|10.26 s simulados → 1026 interrupciones del Timer1 (100.0 por segundo)
+TOTAL|23 de 23

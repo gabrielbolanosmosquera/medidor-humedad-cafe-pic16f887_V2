@@ -1,0 +1,31 @@
+digraph FSM {
+  graph [rankdir=LR, fontname="Liberation Sans", nodesep=0.45, ranksep=0.7, bgcolor="white", pad=0.2];
+  node  [shape=box, style="rounded,filled", fillcolor="#f6efe8", color="#7a3e14", fontname="Liberation Sans", fontsize=11, penwidth=1.2, margin="0.15,0.08"];
+  edge  [fontname="Liberation Sans", fontsize=9, color="#6f6861", fontcolor="#3d3833", arrowsize=0.7];
+  INICIO [shape=circle, label="", width=0.18, style=filled, fillcolor="#2b2724", color="#2b2724"];
+  MENU [label="MENU\nT, masa y H en vivo\nsemáforo en vivo", fillcolor="#ead9c8", penwidth=2];
+  CONFIG [label="CONFIG\nelegir set point"];
+  EDITAR [label="EDITAR\nlote / Hmin / Hmax / Tmax"];
+  VERIFICAR [label="VERIFICAR\nmasa, densidad,\nT máx. y estabilidad"];
+  MIDIENDO [label="MIDIENDO\n64 muestras (0,64 s)"];
+  RESULTADO [label="RESULTADO\nLCD, LEDs, buzzer,\nEEPROM y Bluetooth"];
+  ERROR [label="ERROR\ncausa en la LCD", fillcolor="#f7e4e1", color="#9b3b2b"];
+  REPOSO [label="REPOSO\nSLEEP", fillcolor="#e9eef2", color="#4f6d7a"];
+  INICIO -> MENU [label="arranque, tara"];
+  MENU -> VERIFICAR [label="#"];
+  MENU -> CONFIG [label="D"];
+  MENU -> EDITAR [label="A"];
+  MENU -> REPOSO [label="60 s sin teclas"];
+  CONFIG -> EDITAR [label="1, 2, 3"];
+  CONFIG -> MENU [label="*"];
+  EDITAR -> MENU [label="# válido / * vacío"];
+  VERIFICAR -> MIDIENDO [label="todo correcto\ny T estable"];
+  VERIFICAR -> ERROR [label="vacía, densidad,\nT alta o 30 s inestable"];
+  VERIFICAR -> MENU [label="*"];
+  MIDIENDO -> RESULTADO [label="medición lista"];
+  RESULTADO -> MENU [label="tecla o 30 s"];
+  ERROR -> MENU [label="tecla o 5 s"];
+  REPOSO -> MENU [label="INT_RB (tecla)"];
+  {rank=same; VERIFICAR; CONFIG;}
+  {rank=same; MIDIENDO; EDITAR; ERROR;}
+}

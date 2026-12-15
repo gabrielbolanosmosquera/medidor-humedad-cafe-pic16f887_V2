@@ -1,0 +1,12 @@
+docs_html/
+doxygen_warnings.txt
+pruebas/pruebas
+pruebas/fw_gen.c
+*.hex
+*.cof
+*.err
+*.lst
+*.sym
+*.esym
+*.o
+__pycache__/

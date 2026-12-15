@@ -1,0 +1,77 @@
+/**
+@mainpage Medidor portátil de humedad para café pergamino seco
+
+@section intro Descripción
+
+@note <b>Estado del proyecto:</b> diseñado y documentado, sin montaje físico.
+El firmware se verifica en Proteus; el montaje, la caracterización experimental
+y la calibración siguen el plan de implementación del reporte técnico. Los
+coeficientes del modelo de humedad son provisionales.
+
+Equipo de mano basado en el PIC16F887 que mide la humedad de una muestra de
+café pergamino tomada de la marquesina o túnel solar cuando el secado terminó.
+El rango comercial en Colombia es de 10 % a 12 % en base húmeda.
+
+La humedad se calcula con tres sensores analógicos con acondicionamiento externo:
+
+| Sensor                    | Canal | Acondicionamiento                              | Resolución por cuenta |
+|---------------------------|-------|------------------------------------------------|-----------------------|
+| Celda capacitiva coaxial  | AN0   | Excitación PWM 100 kHz, detector de pico, MCP6024 | 4,89 mV            |
+| LM35DZ (temperatura)      | AN1   | RC 75 ohm + 1 uF, no inversor G = 9,2, RC 10 k + 1 uF | 0,053 °C       |
+| Celda de carga 1 kg       | AN2   | Puente de Wheatstone + INA125P, G = 1542        | 0,635 g              |
+| Batería 2S (monitor)      | AN3   | Divisor 100 k / 47 k                            | 15,3 mV              |
+
+@section modulos Módulos
+
+- config.h: fusibles, reloj de 8 MHz, pines y constantes.
+- sensores.h: ADC, Timer1 (10 ms) y filtro de promedio móvil de 16 muestras.
+- humedad.h: modelo de humedad y clasificación con los set points.
+- fsm.h: máquina de estados.
+- teclado.h: teclado 4x4 con INT_RB.
+- pantalla.h: pantallas de la LCD 16x2.
+- pwm.h: CCP1 (excitación) y CCP2 (brillo).
+- bluetooth.h: EUSART a 9600 baudios con el HC-05, órdenes y registros.
+- actuadores.h: semáforo de LEDs y buzzer.
+- almacenamiento.h: configuración y registros en EEPROM.
+
+@section fsm_diag Máquina de estados
+
+@dot
+digraph FSM {
+  rankdir=LR; node [shape=box, style=rounded, fontname=Helvetica, fontsize=10]; edge [fontname=Helvetica, fontsize=9];
+  MENU -> VERIFICAR [label="#"];
+  MENU -> EDITAR [label="A (lote)"];
+  MENU -> CONFIG [label="D"];
+  MENU -> REPOSO [label="60 s sin teclas"];
+  CONFIG -> EDITAR [label="1, 2, 3"];
+  CONFIG -> MENU [label="*"];
+  EDITAR -> MENU [label="# válido / * vacío"];
+  VERIFICAR -> MIDIENDO [label="masa, densidad, T OK y estable"];
+  VERIFICAR -> ERROR [label="celda vacía, densidad, T alta, inestable"];
+  VERIFICAR -> MENU [label="*"];
+  MIDIENDO -> RESULTADO [label="64 muestras"];
+  RESULTADO -> MENU [label="tecla o 30 s"];
+  ERROR -> MENU [label="tecla o 5 s"];
+  REPOSO -> MENU [label="INT_RB"];
+}
+@enddot
+
+@section interrupciones Interrupciones
+
+El PIC16F887 tiene un solo vector de interrupción (dirección 0x0004) y no
+tiene niveles de prioridad por hardware. El compilador CCS genera en ese
+vector un despachador que guarda el contexto, revisa las banderas en el orden
+de la directiva \#priority y llama a la ISR correspondiente.
+
+| ISR          | Bandera / habilitación     | Para qué                                      |
+|--------------|----------------------------|-----------------------------------------------|
+| isr_rda()    | RCIF (PIR1<5>) / RCIE      | Recibir órdenes del celular sin perder bytes  |
+| isr_timer1() | TMR1IF (PIR1<0>) / TMR1IE  | Base de 10 ms, muestreo y filtro              |
+| isr_teclado()| RBIF (INTCON<0>) / RBIE, IOCB | Detectar teclas y despertar del SLEEP      |
+
+@section compilar Compilación
+
+Abrir main.c en CCS C (PCWHD o PCM) y compilar para el PIC16F887. Los demás
+.c se incluyen desde main.c. La librería lcd.c es la que trae CCS; sus pines
+se fijan en config.h.
+*/

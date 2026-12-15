@@ -1,0 +1,12 @@
+* Celda de carga 1 kg, 1 mV/V, excitacion 5 V, INA125P G = 4 + 60k/39
+.param RG=39
+Vm m 0 DC 0
+* Vdiff = 5 V * 1 mV/V * masa/1000 g ; masa en gramos = V(m)
+Bdiff p q V = 5*0.001*V(m)/1000
+Rq q 0 1
+Bina out 0 V = max(0, min(4.1, (4+60000/{RG})*(V(p)-V(q))))
+.control
+dc Vm 0 600 5
+wrdata carga_dc.txt v(out)
+.endc
+.end

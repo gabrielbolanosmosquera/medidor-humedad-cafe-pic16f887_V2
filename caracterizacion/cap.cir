@@ -1,0 +1,26 @@
+* Celda capacitiva: PWM 100 kHz 0-5 V -> Cx -> nodo (Cref 10p + Cin 6p, polarizado a 2,5 V)
+* -> seguidor -> detector de pico BAT85 (Schottky) 100n // 1M -> amplificador con offset
+.param CX=8p
+Vpwm pw 0 PULSE(0 5 0 20n 20n 4.98u 10u)
+Cx pw nd {CX}
+Cref nd 0 10p
+Cin nd 0 6p
+Rb1 vcc nd 10Meg
+Rb2 nd 0 10Meg
+Vcc vcc 0 5
+Bbuf b 0 V = max(0, min(5, V(nd)))
+D1 b pk BAT85
+.model BAT85 D(Is=2.1e-7 N=1.04 Rs=2.5 Cjo=10p Bv=30)
+Cpk pk 0 100n
+Rpk pk 0 1Meg
+.control
+let caps = vector(9)
+foreach c 4p 6p 8p 10p 12p 14p 16p 18p 20p
+  alterparam CX = $c
+  reset
+  tran 1u 300m 290m
+  meas tran vpk AVG v(pk) from=290m to=300m
+  echo "$c $&vpk" >> cap_res.txt
+end
+.endc
+.end

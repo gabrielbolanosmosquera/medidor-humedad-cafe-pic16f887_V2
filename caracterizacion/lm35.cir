@@ -1,0 +1,19 @@
+* Etapa LM35: amortiguador RC, no inversor G=1+82k/10k, paso bajo 10k/1uF
+.param T=25
+VLM in 0 DC {0.01*T} AC 1
+RLM in a 1
+Rd a d 75
+Cd d 0 1u
+* Amplificador ideal (MCP6024) con limite 0..5 V
+Rg n 0 10k
+Rf o n 82k
+Bop o 0 V = max(0, min(5, 1e5*(V(a)-V(n))))
+Rf2 o out 10k
+Cf out 0 1u
+.control
+dc VLM 0 0.5 0.005
+wrdata lm35_dc.txt v(out)
+ac dec 50 0.1 100k
+wrdata lm35_ac.txt vdb(out)
+.endc
+.end
